@@ -1,0 +1,28 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      # Optional: set an Anthropic API key here to bypass the demo router
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+    networks:
+      - flowpilot-net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      # Use the docker-internal host for server-side fetches
+      - NEXT_PUBLIC_API_URL=http://backend:8000
+    networks:
+      - flowpilot-net
+
+networks:
+  flowpilot-net:
+    driver: bridge
